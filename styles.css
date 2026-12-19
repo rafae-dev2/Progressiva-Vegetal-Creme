@@ -326,57 +326,48 @@ code {
 /* Hero Showcase */
 .hero-showcase {
   margin: 0;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(224, 179, 102, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(224, 179, 102, 0.35);
   border-radius: 22px;
-  padding: 1.2rem;
-  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+  padding: 0.9rem;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.38);
 }
 
-.showcase-inner {
-  border-radius: 14px;
-  border: 1px dashed rgba(224, 179, 102, 0.45);
-  background: radial-gradient(circle at 50% 40%, rgba(224, 179, 102, 0.14), rgba(11, 33, 26, 0.9));
-  padding: 3rem 1.5rem 2.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.85rem;
+.showcase-photo-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  aspect-ratio: 4 / 5;
+  background: #0b211a;
 }
 
-.showcase-tag {
+.showcase-photo-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.showcase-floating-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
   font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--gold-bright);
-  background: rgba(224, 179, 102, 0.14);
-  border: 1px solid rgba(224, 179, 102, 0.35);
-  padding: 0.3rem 0.75rem;
+  background: rgba(11, 33, 26, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(224, 179, 102, 0.45);
+  padding: 0.35rem 0.78rem;
   border-radius: 999px;
 }
 
-.showcase-icon {
-  color: var(--gold-bright);
-  margin: 0.5rem 0;
-}
-
-.showcase-inner strong {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.45rem;
-  color: #ffffff;
-}
-
-.showcase-inner p {
-  margin: 0;
-  font-size: 0.86rem;
-  color: #c7d9d1;
-  max-width: 34ch;
-}
-
 .hero-showcase figcaption {
-  margin-top: 0.8rem;
+  margin-top: 0.75rem;
   font-size: 0.8rem;
   color: #b7cbc2;
   text-align: center;
@@ -524,57 +515,102 @@ code {
 .videos-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.35rem;
+  gap: 1.4rem;
 }
 
-.video-slot-frame {
-  aspect-ratio: 9 / 14;
-  background: linear-gradient(160deg, var(--emerald) 0%, #0b2019 100%);
-  border: 2px dashed rgba(224, 179, 102, 0.45);
+.video-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 0.85rem;
-  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
 }
 
-.play-circle {
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
-  background: rgba(224, 179, 102, 0.16);
-  border: 2px solid var(--gold-bright);
-  color: var(--gold-bright);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding-left: 3px;
+.video-player-wrap {
+  background: #0b211a;
+  aspect-ratio: 9 / 16;
 }
 
-.slot-label {
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--gold-bright);
+.video-player-wrap video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
 }
 
-.video-slot-frame p {
-  margin: 0;
-  font-size: 0.86rem;
-  color: #c7d9d1;
-  max-width: 24ch;
+.video-card-info {
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.video-card-info strong {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  color: var(--emerald);
+  margin-bottom: 0.25rem;
+}
+
+.video-card-info span {
+  display: block;
+  font-size: 0.87rem;
+  color: var(--text-muted);
+  line-height: 1.45;
 }
 
 .videos-note {
-  margin: 1.5rem auto 0;
+  margin: 1.65rem auto 0;
   text-align: center;
-  font-size: 0.86rem;
-  max-width: 680px;
+  font-size: 0.85rem;
+  max-width: 720px;
+}
+
+/* Photo Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+
+.gallery-card {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.gallery-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.gallery-card figcaption {
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.gallery-card figcaption strong {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.02rem;
+  color: var(--emerald);
+  margin-bottom: 0.25rem;
+}
+
+.gallery-card figcaption span {
+  display: block;
+  font-size: 0.87rem;
+  color: var(--text-muted);
 }
 
 /* Steps */
@@ -882,9 +918,10 @@ code {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .videos-grid {
+  .videos-grid,
+  .gallery-grid {
     grid-template-columns: 1fr;
-    max-width: 360px;
+    max-width: 380px;
     margin: 0 auto;
   }
 
