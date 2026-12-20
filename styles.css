@@ -79,27 +79,6 @@ code {
   padding: 0 1rem;
 }
 
-/* Top transparency bar */
-.top-notice {
-  background-color: #111827;
-  color: #e5e7eb;
-  font-size: 0.78rem;
-  padding: 0.45rem 0;
-}
-
-.top-notice-inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
-  text-align: center;
-}
-
-.top-sep {
-  opacity: 0.5;
-}
-
 /* Header */
 .header {
   position: sticky;
@@ -979,9 +958,10 @@ code {
 }
 
 .footer-legal p {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-bottom: 0.55rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: #6b7280;
+  margin-bottom: 0.45rem;
 }
 
 .footer-legal strong {
