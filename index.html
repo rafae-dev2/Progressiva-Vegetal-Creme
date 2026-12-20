@@ -96,23 +96,68 @@
             <div class="stage-wrap">
               <span class="stage-counter" id="galleryCounter">1 / 5</span>
               <span class="stage-badge">Sem Formol • 500 ml</span>
-              <div class="stage-viewport" id="galleryStage">
-                <img id="mainProductImage"
-                     src="assets/hero-progressiva.jpg"
-                     alt="Frasco oficial Progressiva Vegetal Creme Havana 500 ml com válvula pump"
-                     width="800"
-                     height="1000" />
-                <video id="mainProductVideo"
-                       controls
-                       playsinline
-                       preload="metadata"
-                       poster="assets/poster-apresentacao.jpg"
-                       hidden>
-                  <source src="assets/video-apresentacao.mp4" type="video/mp4" />
-                  Seu navegador não suporta a reprodução de vídeo.
-                </video>
+
+              <button type="button" class="gallery-arrow prev" id="galleryPrev" aria-label="Imagem anterior">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+
+              <div class="stage-track" id="galleryTrack" role="region" aria-label="Carrossel de fotos e vídeo do produto">
+                <div class="stage-slide">
+                  <img src="assets/hero-progressiva.jpg"
+                       alt="Frasco oficial Progressiva Vegetal Creme Havana 500 ml com válvula pump"
+                       width="800"
+                       height="1000"
+                       draggable="false" />
+                </div>
+                <div class="stage-slide">
+                  <img src="assets/galeria-castanho.jpg"
+                       alt="Mulher com cabelos castanhos segurando o frasco Progressiva Vegetal Creme 500 ml"
+                       width="800"
+                       height="1000"
+                       loading="lazy"
+                       draggable="false" />
+                </div>
+                <div class="stage-slide">
+                  <img src="assets/galeria-preto.jpg"
+                       alt="Mulher com cabelos pretos alinhados segurando o frasco Progressiva Vegetal Creme 500 ml"
+                       width="800"
+                       height="1000"
+                       loading="lazy"
+                       draggable="false" />
+                </div>
+                <div class="stage-slide">
+                  <img src="assets/galeria-loiro.jpg"
+                       alt="Mulher com cabelos com mechas segurando o frasco Progressiva Vegetal Creme 500 ml"
+                       width="800"
+                       height="1000"
+                       loading="lazy"
+                       draggable="false" />
+                </div>
+                <div class="stage-slide stage-slide-video">
+                  <video id="mainProductVideo"
+                         controls
+                         playsinline
+                         preload="metadata"
+                         poster="assets/poster-apresentacao.jpg">
+                    <source src="assets/video-apresentacao.mp4" type="video/mp4" />
+                    Seu navegador não suporta a reprodução de vídeo.
+                  </video>
+                </div>
               </div>
-              <p class="stage-hint">Clique nas miniaturas ao lado para ver mais fotos e o vídeo do frasco.</p>
+
+              <button type="button" class="gallery-arrow next" id="galleryNext" aria-label="Próxima imagem">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+
+              <div class="stage-dots" id="galleryDots" aria-label="Navegação por slides">
+                <button type="button" class="stage-dot is-active" data-index="0" aria-label="Slide 1"></button>
+                <button type="button" class="stage-dot" data-index="1" aria-label="Slide 2"></button>
+                <button type="button" class="stage-dot" data-index="2" aria-label="Slide 3"></button>
+                <button type="button" class="stage-dot" data-index="3" aria-label="Slide 4"></button>
+                <button type="button" class="stage-dot" data-index="4" aria-label="Slide 5 (vídeo)"></button>
+              </div>
+
+              <p class="stage-hint">Arraste para o lado ou use as setas para ver mais fotos e o vídeo.</p>
             </div>
           </div>
 
@@ -430,24 +475,32 @@
       <!-- Seção: Galeria de fotos reais -->
       <section id="fotos" class="content-card">
         <h2 class="card-title">Fotos reais da embalagem</h2>
-        <p class="card-subtitle">Confira o frasco original Havana 500 ml em diferentes tons e comprimentos de cabelo.</p>
-        <div class="photos-grid">
-          <figure class="photo-tile">
-            <img src="assets/hero-progressiva.jpg" alt="Frasco Progressiva Vegetal Creme 500 ml" width="800" height="1000" loading="lazy" />
-            <figcaption>Embalagem 500 ml com pump</figcaption>
-          </figure>
-          <figure class="photo-tile">
-            <img src="assets/galeria-castanho.jpg" alt="Progressiva Vegetal Creme em fios castanhos" width="800" height="1000" loading="lazy" />
-            <figcaption>Fios castanhos</figcaption>
-          </figure>
-          <figure class="photo-tile">
-            <img src="assets/galeria-preto.jpg" alt="Progressiva Vegetal Creme em fios escuros" width="800" height="1000" loading="lazy" />
-            <figcaption>Fios escuros</figcaption>
-          </figure>
-          <figure class="photo-tile">
-            <img src="assets/galeria-loiro.jpg" alt="Progressiva Vegetal Creme em fios com mechas" width="800" height="1000" loading="lazy" />
-            <figcaption>Fios com mechas</figcaption>
-          </figure>
+        <p class="card-subtitle">Arraste para o lado ou use as setas para conferir o frasco original Havana 500 ml em diferentes cabelos.</p>
+        <div class="carousel-wrap">
+          <button type="button" class="gallery-arrow carousel-arrow prev" id="photosPrev" aria-label="Foto anterior">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="photos-grid" id="photosTrack">
+            <figure class="photo-tile">
+              <img src="assets/hero-progressiva.jpg" alt="Frasco Progressiva Vegetal Creme 500 ml" width="800" height="1000" loading="lazy" draggable="false" />
+              <figcaption>Embalagem 500 ml com pump</figcaption>
+            </figure>
+            <figure class="photo-tile">
+              <img src="assets/galeria-castanho.jpg" alt="Progressiva Vegetal Creme em fios castanhos" width="800" height="1000" loading="lazy" draggable="false" />
+              <figcaption>Fios castanhos</figcaption>
+            </figure>
+            <figure class="photo-tile">
+              <img src="assets/galeria-preto.jpg" alt="Progressiva Vegetal Creme em fios escuros" width="800" height="1000" loading="lazy" draggable="false" />
+              <figcaption>Fios escuros</figcaption>
+            </figure>
+            <figure class="photo-tile">
+              <img src="assets/galeria-loiro.jpg" alt="Progressiva Vegetal Creme em fios com mechas" width="800" height="1000" loading="lazy" draggable="false" />
+              <figcaption>Fios com mechas</figcaption>
+            </figure>
+          </div>
+          <button type="button" class="gallery-arrow carousel-arrow next" id="photosNext" aria-label="Próxima foto">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
         </div>
       </section>
 
