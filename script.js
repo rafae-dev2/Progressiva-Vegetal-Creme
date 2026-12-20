@@ -16,13 +16,13 @@
   }
 
   function getSectionName(el) {
-    var sec = el.closest('header, section, footer, .mobile-bar');
+    var sec = el.closest('header, aside, section, footer, .mobile-bar');
     if (!sec) return 'pagina';
     if (sec.id) return sec.id;
+    if (sec.classList.contains('buy-box')) return 'buy_box';
     if (sec.tagName === 'HEADER') return 'header';
     if (sec.tagName === 'FOOTER') return 'footer';
     if (sec.classList.contains('mobile-bar')) return 'barra_mobile';
-    if (sec.classList.contains('hero')) return 'hero';
     return sec.className.split(' ')[0] || 'pagina';
   }
 
@@ -36,6 +36,46 @@
     };
   }
 
+  // Interactive marketplace gallery switcher (photos + video)
+  var thumbBtns = Array.prototype.slice.call(document.querySelectorAll('.thumb-btn'));
+  var mainImg = document.getElementById('mainProductImage');
+  var mainVid = document.getElementById('mainProductVideo');
+  var counter = document.getElementById('galleryCounter');
+
+  thumbBtns.forEach(function (btn, idx) {
+    btn.addEventListener('click', function () {
+      thumbBtns.forEach(function (b) {
+        b.classList.remove('is-active');
+      });
+      btn.classList.add('is-active');
+
+      if (counter) {
+        counter.textContent = (idx + 1) + ' / ' + thumbBtns.length;
+      }
+
+      var type = btn.getAttribute('data-type');
+      var src = btn.getAttribute('data-src');
+
+      if (type === 'video' && mainVid && mainImg) {
+        mainImg.hidden = true;
+        mainVid.hidden = false;
+        mainVid.setAttribute('poster', btn.getAttribute('data-poster') || '');
+        var sourceEl = mainVid.querySelector('source');
+        if (sourceEl && sourceEl.getAttribute('src') !== src) {
+          sourceEl.setAttribute('src', src);
+          mainVid.load();
+        }
+      } else if (mainImg && mainVid) {
+        try { mainVid.pause(); } catch (_) {}
+        mainVid.hidden = true;
+        mainImg.hidden = false;
+        mainImg.setAttribute('src', src);
+        mainImg.setAttribute('alt', btn.getAttribute('data-alt') || '');
+      }
+    });
+  });
+
+  // FAQ accordion
   document.querySelectorAll('.faq-trigger').forEach(function (button) {
     button.addEventListener('click', function () {
       var item = button.closest('.faq-item');
@@ -64,7 +104,7 @@
     });
   });
 
-  // Custom event when user plays product video
+  // Custom event when user plays any product video
   document.querySelectorAll('video').forEach(function (video, idx) {
     var tracked = false;
     video.addEventListener('play', function () {
